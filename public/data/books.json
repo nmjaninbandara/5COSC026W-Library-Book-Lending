@@ -1,0 +1,112 @@
+[
+  {
+    "id": 1,
+    "title": "Clean Code",
+    "author": "Robert C. Martin",
+    "category": "Programming",
+    "isbn": "9780132350884",
+    "publishedYear": 2008,
+    "description": "A guide to writing clean and maintainable code.",
+    "coverImage": "images/clean-code.jpg",
+    "available": true
+  },
+  {
+    "id": 2,
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "category": "Self Development",
+    "isbn": "9780735211292",
+    "publishedYear": 2018,
+    "description": "Learn how small habits can create big changes.",
+    "coverImage": "images/atomic-habits.jpg",
+    "available": false
+  },
+  {
+    "id": 3,
+    "title": "Dune",
+    "author": "Frank Herbert",
+    "category": "Science Fiction",
+    "isbn": "9780441172719",
+    "publishedYear": 1965,
+    "description": "A science fiction adventure on a desert planet.",
+    "coverImage": "images/dune.jpg",
+    "available": false
+  },
+  {
+    "id": 4,
+    "title": "The Hobbit",
+    "author": "J.R.R. Tolkien",
+    "category": "Fantasy",
+    "isbn": "9780547928227",
+    "publishedYear": 1937,
+    "description": "The adventure of Bilbo Baggins in Middle-earth.",
+    "coverImage": "images/the-hobbit.jpg",
+    "available": true
+  },
+  {
+    "id": 5,
+    "title": "The Psychology of Money",
+    "author": "Morgan Housel",
+    "category": "Finance",
+    "isbn": "9780857197689",
+    "publishedYear": 2020,
+    "description": "Lessons about money and financial behaviour.",
+    "coverImage": "images/psychology-of-money.jpg",
+    "available": true
+  },
+  {
+    "id": 6,
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "category": "Fiction",
+    "isbn": "9780062315007",
+    "publishedYear": 1988,
+    "description": "A young shepherd follows his dreams.",
+    "coverImage": "images/the-alchemist.jpg",
+    "available": true
+  },
+  {
+    "id": 7,
+    "title": "Rich Dad Poor Dad",
+    "author": "Robert Kiyosaki",
+    "category": "Finance",
+    "isbn": "9781612680194",
+    "publishedYear": 1997,
+    "description": "An introduction to financial education.",
+    "coverImage": "images/rich-dad-poor-dad.jpg",
+    "available": false
+  },
+  {
+    "id": 8,
+    "title": "The Pragmatic Programmer",
+    "author": "Andrew Hunt and David Thomas",
+    "category": "Programming",
+    "isbn": "9780135957059",
+    "publishedYear": 2019,
+    "description": "Practical advice for software developers.",
+    "coverImage": "images/pragmatic-programmer.jpg",
+    "available": true
+  },
+  {
+    "id": 9,
+    "title": "Deep Work",
+    "author": "Cal Newport",
+    "category": "Self Development",
+    "isbn": "9781455586691",
+    "publishedYear": 2016,
+    "description": "Improve concentration and productivity.",
+    "coverImage": "images/deep-work.jpg",
+    "available": true
+  },
+  {
+    "id": 10,
+    "title": "1984",
+    "author": "George Orwell",
+    "category": "Fiction",
+    "isbn": "9780451524935",
+    "publishedYear": 1949,
+    "description": "A novel about surveillance and government control.",
+    "coverImage": "images/1984.jpg",
+    "available": true
+  }
+]
