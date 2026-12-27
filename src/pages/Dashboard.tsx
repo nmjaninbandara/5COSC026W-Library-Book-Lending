@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
-import { BookOpen, Check, Clock } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { BookOpen, Check, Clock, ArrowRight } from 'lucide-react'
 import StatCard from '../components/common/StatCard'
+import BookCard from '../components/books/BookCard'
 import { getBooks } from '../services/bookService'
 import type { Book } from '../types/Book'
 import '../styles/Dashboard.css'
@@ -48,11 +50,17 @@ function Dashboard() {
   }
 
   if (error) {
-    return <p className="error-message" role="alert">{error}</p>
+    return (
+      <p className="error-message" role="alert">
+        {error}
+      </p>
+    )
   }
 
   return (
     <div className="dashboard">
+
+      {/* Dashboard Header */}
       <header className="dashboard-header">
         <h2>Dashboard</h2>
 
@@ -62,6 +70,7 @@ function Dashboard() {
         </div>
       </header>
 
+      {/* Welcome Section */}
       <section className="welcome-section">
         <div>
           <h1>Welcome back, Janin!</h1>
@@ -78,7 +87,9 @@ function Dashboard() {
         </div>
       </section>
 
+      {/* Library Statistics */}
       <section className="stats-grid" aria-label="Library statistics">
+
         <StatCard
           title="Total books"
           value={totalBooks}
@@ -99,7 +110,30 @@ function Dashboard() {
           icon={Clock}
           variant="orange"
         />
+
       </section>
+
+      {/* Discover Books */}
+      <section className="discover-section">
+        <div className="section-header">
+          <h2>Discover Books</h2>
+
+          <Link to="/books" className="view-all">
+            View all
+            <ArrowRight size={18} />
+          </Link>
+        </div>
+
+        <div className="discover-grid">
+          {books.slice(0, 4).map((book) => (
+            <BookCard
+              key={book.id}
+              book={book}
+            />
+          ))}
+        </div>
+      </section>
+
     </div>
   )
 }

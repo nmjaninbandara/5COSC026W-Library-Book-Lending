@@ -180,4 +180,72 @@
   .stat-card {
     padding: 18px;
   }
+  /* Discover Books section */
+
+.discover-section {
+  margin-top: 36px;
+  margin-bottom: 30px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.section-header h2 {
+  font-size: 25px;
+  font-weight: 700;
+}
+
+.view-all {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--primary-color);
+  transition: color 0.2s;
+}
+
+.view-all:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+.discover-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* Tablet layout */
+
+@media (max-width: 1100px) {
+  .discover-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* Mobile layout */
+
+@media (max-width: 600px) {
+  .discover-grid {
+    gap: 12px;
+  }
+
+  .section-header h2 {
+    font-size: 20px;
+  }
+
+  .view-all {
+    font-size: 13px;
+  }
+
+  .discover-section {
+    margin-top: 24px;
+  }
+}
 }
