@@ -1,12 +1,23 @@
 import { Link } from 'react-router-dom'
-import { BookOpen, Check, Clock, ArrowRight } from 'lucide-react'
+import {
+  BookOpen,
+  Check,
+  Clock,
+  ArrowRight
+} from 'lucide-react'
 import StatCard from '../components/common/StatCard'
 import BookCard from '../components/books/BookCard'
+import BorrowingCard from '../components/books/BorrowingCard'
 import useLibrary from '../hooks/useLibrary'
 import '../styles/Dashboard.css'
 
 function Dashboard() {
-  const { books, loading, error } = useLibrary()
+  const {
+    books,
+    borrowings,
+    loading,
+    error
+  } = useLibrary()
 
   // Calculate library statistics
   const totalBooks = books.length
@@ -62,8 +73,10 @@ function Dashboard() {
       </section>
 
       {/* Library Statistics */}
-      <section className="stats-grid" aria-label="Library statistics">
-
+      <section
+        className="stats-grid"
+        aria-label="Library statistics"
+      >
         <StatCard
           title="Total books"
           value={totalBooks}
@@ -84,6 +97,53 @@ function Dashboard() {
           icon={Clock}
           variant="orange"
         />
+      </section>
+
+      {/* My Borrowings */}
+      <section className="dashboard-borrowings">
+
+        <div className="section-header">
+          <h2>My Borrowings</h2>
+
+          <Link to="/borrowings" className="view-all">
+            View all
+            <ArrowRight size={18} />
+          </Link>
+        </div>
+
+        {borrowings.length > 0 ? (
+          <div className="dashboard-borrowing-list">
+
+            {borrowings.slice(0, 2).map((borrowing) => {
+              const book = books.find(
+                (item) => item.id === borrowing.bookId
+              )
+
+              if (!book) {
+                return null
+              }
+
+              return (
+                <BorrowingCard
+                  key={borrowing.bookId}
+                  book={book}
+                  borrowing={borrowing}
+                />
+              )
+            })}
+
+          </div>
+        ) : (
+          <div className="dashboard-empty">
+            <BookOpen size={30} />
+
+            <p>You have no borrowed books.</p>
+
+            <Link to="/books">
+              Browse Books
+            </Link>
+          </div>
+        )}
 
       </section>
 

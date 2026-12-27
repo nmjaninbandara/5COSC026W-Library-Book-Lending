@@ -3,11 +3,13 @@ import Sidebar from './components/layout/Sidebar'
 import Dashboard from './pages/Dashboard'
 import BookCatalogue from './pages/BookCatalogue'
 import BookDetails from './pages/BookDetails'
+import MyBorrowings from './pages/MyBorrowings'
 
 function App() {
   return (
     <HashRouter>
       <div className="app-layout">
+
         <Sidebar />
 
         <main className="main-content">
@@ -30,7 +32,7 @@ function App() {
 
             <Route
               path="/borrowings"
-              element={<h1>My Borrowings</h1>}
+              element={<MyBorrowings />}
             />
 
             <Route
@@ -45,6 +47,7 @@ function App() {
 
           </Routes>
         </main>
+
       </div>
     </HashRouter>
   )

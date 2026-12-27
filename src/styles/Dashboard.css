@@ -298,3 +298,62 @@
     margin-top: 24px;
   }
 }
+/* Dashboard My Borrowings */
+
+.dashboard-borrowings {
+  margin-top: 36px;
+  margin-bottom: 30px;
+}
+
+.dashboard-borrowing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Empty Borrowing Message */
+
+.dashboard-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background-color: var(--white);
+  padding: 32px;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+}
+
+.dashboard-empty svg {
+  color: var(--primary-color);
+}
+
+.dashboard-empty p {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.dashboard-empty a {
+  color: var(--primary-color);
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.dashboard-empty a:hover {
+  text-decoration: underline;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 600px) {
+  .dashboard-borrowings {
+    margin-top: 26px;
+  }
+
+  .dashboard-empty {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px;
+  }
+}
