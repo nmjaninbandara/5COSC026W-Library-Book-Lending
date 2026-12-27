@@ -132,3 +132,15 @@
   background-color: #7f1d1d;
   color: #ffffff;
 }
+.sidebar-logo-image {
+  width: 185px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .sidebar-logo-image {
+    width: 150px;
+  }
+}

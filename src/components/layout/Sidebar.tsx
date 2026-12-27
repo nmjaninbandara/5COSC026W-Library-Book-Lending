@@ -32,8 +32,11 @@ function Sidebar() {
 
       {/* Logo */}
       <div className="sidebar-logo">
-        <BookOpen size={38} />
-        <h1>Libora</h1>
+        <img
+          src={`${import.meta.env.BASE_URL}images/libora-logo.webp`}
+          alt="Libora"
+          className="sidebar-logo-image"
+        />
       </div>
 
       <p className="sidebar-subtitle">

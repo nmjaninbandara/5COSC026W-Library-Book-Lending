@@ -80,10 +80,13 @@ function Login() {
 
         <div className="login-brand-content">
 
-          <div className="login-logo">
-            <BookOpen size={54} />
-            <h1>Libora</h1>
-          </div>
+            <div className="login-logo">
+                <img
+                    src={`${import.meta.env.BASE_URL}images/libora-logo.webp`}
+                    alt="Libora"
+                    className="login-logo-image"
+                />
+            </div>
 
           <p className="login-subtitle">
             Library Lending System
