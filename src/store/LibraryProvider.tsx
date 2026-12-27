@@ -15,7 +15,7 @@ function LibraryProvider({ children }: LibraryProviderProps) {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
-  // Load books from JSON
+  // Load initial book records from JSON
   useEffect(() => {
     let active = true
 
@@ -41,7 +41,7 @@ function LibraryProvider({ children }: LibraryProviderProps) {
     }
   }, [])
 
-  // Update availability using current borrowings
+  // Calculate current book availability
   const books = libraryBooks.map((book) => ({
     ...book,
     available:
@@ -94,6 +94,51 @@ function LibraryProvider({ children }: LibraryProviderProps) {
     )
   }
 
+  // CREATE - Add a new book
+  function addBook(book: Omit<Book, 'id'>) {
+    setLibraryBooks((previous) => {
+      const nextId =
+        Math.max(0, ...previous.map((item) => item.id)) + 1
+
+      const newBook: Book = {
+        ...book,
+        id: nextId
+      }
+
+      return [...previous, newBook]
+    })
+  }
+
+  // UPDATE - Edit an existing book
+  function updateBook(updatedBook: Book) {
+    setLibraryBooks((previous) =>
+      previous.map((book) =>
+        book.id === updatedBook.id
+          ? {
+              ...updatedBook,
+              available: book.available
+            }
+          : book
+      )
+    )
+  }
+
+  // DELETE - Remove an existing book
+  function deleteBook(bookId: number) {
+    const selectedBook = books.find(
+      (book) => book.id === bookId
+    )
+
+    // Prevent deleting unavailable books
+    if (!selectedBook || !selectedBook.available) {
+      return
+    }
+
+    setLibraryBooks((previous) =>
+      previous.filter((book) => book.id !== bookId)
+    )
+  }
+
   return (
     <LibraryContext.Provider
       value={{
@@ -102,7 +147,10 @@ function LibraryProvider({ children }: LibraryProviderProps) {
         loading,
         error,
         borrowBook,
-        returnBook
+        returnBook,
+        addBook,
+        updateBook,
+        deleteBook
       }}
     >
       {children}

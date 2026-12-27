@@ -7,8 +7,13 @@ export interface LibraryContextType {
   borrowings: Borrowing[]
   loading: boolean
   error: string
+
   borrowBook: (bookId: number) => void
   returnBook: (bookId: number) => void
+
+  addBook: (book: Omit<Book, 'id'>) => void
+  updateBook: (book: Book) => void
+  deleteBook: (bookId: number) => void
 }
 
 export const LibraryContext = createContext<
