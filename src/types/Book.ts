@@ -8,4 +8,5 @@ export interface Book {
   description: string;
   coverImage: string;
   available: boolean;
+  rating: number | null;
 }
