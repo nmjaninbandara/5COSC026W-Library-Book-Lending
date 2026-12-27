@@ -4,6 +4,7 @@ import Dashboard from './pages/Dashboard'
 import BookCatalogue from './pages/BookCatalogue'
 import BookDetails from './pages/BookDetails'
 import MyBorrowings from './pages/MyBorrowings'
+import ManageBooks from './pages/ManageBooks'
 
 function App() {
   return (
@@ -37,7 +38,7 @@ function App() {
 
             <Route
               path="/manage"
-              element={<h1>Manage Books</h1>}
+              element={<ManageBooks />}
             />
 
             <Route
