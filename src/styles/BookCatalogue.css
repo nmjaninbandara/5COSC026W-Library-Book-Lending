@@ -1,0 +1,242 @@
+/* Catalogue Page */
+
+.catalogue-page {
+  width: 100%;
+}
+
+.catalogue-header {
+  margin-bottom: 28px;
+}
+
+.catalogue-header h1 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.catalogue-header p {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+/* Search and Filter Container */
+
+.catalogue-controls {
+  background-color: var(--white);
+  padding: 24px;
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  border: 1px solid var(--border-color);
+  margin-bottom: 24px;
+}
+
+/* Search Box */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 16px;
+  background-color: var(--white);
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  margin-bottom: 18px;
+  transition: border-color 0.2s;
+}
+
+.search-box:focus-within {
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(0, 121, 107, 0.15);
+}
+
+.search-box svg {
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.search-box input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background-color: transparent;
+  font-size: 15px;
+  color: var(--text-primary);
+}
+
+.search-box input::placeholder {
+  color: #64748b;
+}
+
+/* Filter Options */
+
+.filter-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.filter-row select {
+  flex: 1;
+  min-width: 160px;
+  padding: 12px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background-color: var(--white);
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.filter-row select:hover {
+  border-color: var(--primary-color);
+}
+
+/* Clear Filters Button */
+
+.clear-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  background-color: var(--primary-color);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.clear-button:hover {
+  background-color: var(--primary-hover);
+}
+
+/* Results Count */
+
+.results-count {
+  margin-bottom: 20px;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.results-count strong {
+  color: var(--text-primary);
+}
+
+/* Book Grid */
+
+.catalogue-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.catalogue-grid .book-card {
+  width: 100%;
+  max-width: 240px;
+  justify-self: center;
+}
+
+.catalogue-grid .book-cover img {
+  object-fit: contain;
+}
+
+/* No Results */
+
+.no-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 60px 20px;
+  background-color: var(--white);
+  border-radius: var(--border-radius);
+  text-align: center;
+  box-shadow: var(--card-shadow);
+}
+
+.no-results > svg {
+  color: var(--text-secondary);
+}
+
+.no-results h2 {
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.no-results p {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+/* Tablet Layout */
+
+@media (max-width: 1200px) {
+  .catalogue-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .catalogue-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+/* Mobile Layout */
+
+@media (max-width: 768px) {
+  .catalogue-header h1 {
+    font-size: 26px;
+  }
+
+  .catalogue-header p {
+    font-size: 14px;
+  }
+
+  .catalogue-controls {
+    padding: 16px;
+  }
+
+  .filter-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-row select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .clear-button {
+    width: 100%;
+  }
+
+  .catalogue-grid {
+    gap: 14px;
+  }
+}
+
+/* Small Mobile Layout */
+
+@media (max-width: 480px) {
+  .catalogue-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .search-box {
+    padding: 12px;
+  }
+
+  .search-box input {
+    font-size: 13px;
+  }
+}

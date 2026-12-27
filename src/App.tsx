@@ -1,6 +1,7 @@
 import { HashRouter, Routes, Route } from 'react-router-dom'
 import Sidebar from './components/layout/Sidebar'
 import Dashboard from './pages/Dashboard'
+import BookCatalogue from './pages/BookCatalogue'
 
 function App() {
   return (
@@ -12,10 +13,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Dashboard />} />
 
-            <Route
-              path="/books"
-              element={<h1>Book Catalogue</h1>}
-            />
+            <Route path="/books" element={<BookCatalogue />} />
 
             <Route
               path="/borrowings"
