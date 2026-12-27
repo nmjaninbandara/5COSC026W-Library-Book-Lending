@@ -2,6 +2,7 @@ import { HashRouter, Routes, Route } from 'react-router-dom'
 import Sidebar from './components/layout/Sidebar'
 import Dashboard from './pages/Dashboard'
 import BookCatalogue from './pages/BookCatalogue'
+import BookDetails from './pages/BookDetails'
 
 function App() {
   return (
@@ -11,9 +12,21 @@ function App() {
 
         <main className="main-content">
           <Routes>
-            <Route path="/" element={<Dashboard />} />
 
-            <Route path="/books" element={<BookCatalogue />} />
+            <Route
+              path="/"
+              element={<Dashboard />}
+            />
+
+            <Route
+              path="/books"
+              element={<BookCatalogue />}
+            />
+
+            <Route
+              path="/books/:id"
+              element={<BookDetails />}
+            />
 
             <Route
               path="/borrowings"
@@ -29,6 +42,7 @@ function App() {
               path="*"
               element={<h1>404 - Page Not Found</h1>}
             />
+
           </Routes>
         </main>
       </div>
