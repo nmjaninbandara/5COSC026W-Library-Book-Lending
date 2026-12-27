@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
   ArrowLeft,
@@ -8,52 +8,32 @@ import {
   Clock,
   Hash,
   Star,
-  Tag
+  Tag,
+  CircleCheck
 } from 'lucide-react'
-import { getBooks } from '../services/bookService'
-import type { Book } from '../types/Book'
+import useLibrary from '../hooks/useLibrary'
 import '../styles/BookDetails.css'
 
 function BookDetails() {
   const { id } = useParams()
 
-  const [book, setBook] = useState<Book | null>(null)
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
-  const [imageError, setImageError] = useState(false)
+  const {
+    books,
+    borrowings,
+    loading,
+    error,
+    borrowBook
+  } = useLibrary()
 
-  useEffect(() => {
-    let active = true
+  const [failedImage, setFailedImage] = useState('')
 
-    setLoading(true)
-    setError('')
-    setImageError(false)
+  const book = books.find(
+    (item) => String(item.id) === id
+  )
 
-    getBooks()
-      .then((data) => {
-        if (active) {
-          const selectedBook = data.find(
-            (item) => String(item.id) === id
-          )
-
-          setBook(selectedBook ?? null)
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setError('Unable to load book details.')
-        }
-      })
-      .finally(() => {
-        if (active) {
-          setLoading(false)
-        }
-      })
-
-    return () => {
-      active = false
-    }
-  }, [id])
+  const currentBorrowing = borrowings.find(
+    (item) => String(item.bookId) === id
+  )
 
   if (loading) {
     return <p role="status">Loading book details...</p>
@@ -84,6 +64,21 @@ function BookDetails() {
     )
   }
 
+  // Handle book borrowing
+  function handleBorrow() {
+    if (!book || !book.available) {
+      return
+    }
+
+    const confirmed = window.confirm(
+      `Do you want to borrow "${book.title}" for 14 days?`
+    )
+
+    if (confirmed) {
+      borrowBook(book.id)
+    }
+  }
+
   return (
     <div className="book-details-page">
 
@@ -97,7 +92,7 @@ function BookDetails() {
 
         {/* Book Cover */}
         <div className="details-cover">
-          {imageError ? (
+          {failedImage === book.coverImage ? (
             <div className="details-placeholder">
               <BookOpen size={70} />
               <span>{book.title}</span>
@@ -106,7 +101,7 @@ function BookDetails() {
             <img
               src={`${import.meta.env.BASE_URL}${book.coverImage}`}
               alt={`Cover of ${book.title}`}
-              onError={() => setImageError(true)}
+              onError={() => setFailedImage(book.coverImage)}
             />
           )}
         </div>
@@ -184,19 +179,51 @@ function BookDetails() {
             <p>{book.description}</p>
           </div>
 
+          {/* Borrowing Information */}
+          {currentBorrowing && (
+            <div className="borrow-success" role="status">
+              <CircleCheck size={23} />
+
+              <div>
+                <strong>You have borrowed this book</strong>
+
+                <p>
+                  Borrowed on:{' '}
+                  {new Date(
+                    currentBorrowing.borrowDate
+                  ).toLocaleDateString('en-GB')}
+                </p>
+
+                <p>
+                  Due date:{' '}
+                  {new Date(
+                    currentBorrowing.dueDate
+                  ).toLocaleDateString('en-GB')}
+                </p>
+              </div>
+            </div>
+          )}
+
           {/* Borrow Button */}
           <button
             type="button"
             className="borrow-button"
             disabled={!book.available}
-            onClick={() => alert('Borrowing will be added in Step 12.')}
+            onClick={handleBorrow}
           >
             <BookOpen size={21} />
 
-            {book.available
-              ? 'Borrow Book'
-              : 'Currently Unavailable'}
+            {currentBorrowing
+              ? 'Already Borrowed'
+              : book.available
+                ? 'Borrow Book'
+                : 'Currently Unavailable'}
           </button>
+
+          <p className="borrowing-note">
+            Borrowing period: 14 days.
+            Changes reset when the page is refreshed.
+          </p>
 
         </div>
       </div>

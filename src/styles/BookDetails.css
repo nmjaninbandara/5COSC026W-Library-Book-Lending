@@ -283,4 +283,43 @@
   .borrow-button {
     width: 100%;
   }
+
+}
+/* Borrowing Success Message */
+
+.borrow-success {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background-color: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  border-radius: 12px;
+  padding: 18px;
+  margin-bottom: 24px;
+  color: #065f46;
+}
+
+.borrow-success svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.borrow-success strong {
+  display: block;
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.borrow-success p {
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+/* Borrowing Note */
+
+.borrowing-note {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 14px;
+  line-height: 1.6;
 }

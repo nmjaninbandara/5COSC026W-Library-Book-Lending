@@ -1,42 +1,14 @@
-import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { BookOpen, Check, Clock, ArrowRight } from 'lucide-react'
 import StatCard from '../components/common/StatCard'
 import BookCard from '../components/books/BookCard'
-import { getBooks } from '../services/bookService'
-import type { Book } from '../types/Book'
+import useLibrary from '../hooks/useLibrary'
 import '../styles/Dashboard.css'
 
 function Dashboard() {
-  const [books, setBooks] = useState<Book[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const { books, loading, error } = useLibrary()
 
-  useEffect(() => {
-    let active = true
-
-    getBooks()
-      .then((data) => {
-        if (active) {
-          setBooks(data)
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setError('Unable to load books. Please try again.')
-        }
-      })
-      .finally(() => {
-        if (active) {
-          setLoading(false)
-        }
-      })
-
-    return () => {
-      active = false
-    }
-  }, [])
-
+  // Calculate library statistics
   const totalBooks = books.length
 
   const availableBooks = books.filter(
@@ -45,10 +17,12 @@ function Dashboard() {
 
   const borrowedBooks = totalBooks - availableBooks
 
+  // Loading state
   if (loading) {
     return <p role="status">Loading books...</p>
   }
 
+  // Error handling
   if (error) {
     return (
       <p className="error-message" role="alert">
@@ -115,6 +89,7 @@ function Dashboard() {
 
       {/* Discover Books */}
       <section className="discover-section">
+
         <div className="section-header">
           <h2>Discover Books</h2>
 
@@ -132,6 +107,7 @@ function Dashboard() {
             />
           ))}
         </div>
+
       </section>
 
     </div>

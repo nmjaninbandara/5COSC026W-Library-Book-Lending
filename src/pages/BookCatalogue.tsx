@@ -1,45 +1,16 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { Search, RotateCcw } from 'lucide-react'
 import BookCard from '../components/books/BookCard'
-import { getBooks } from '../services/bookService'
-import type { Book } from '../types/Book'
+import useLibrary from '../hooks/useLibrary'
 import '../styles/BookCatalogue.css'
 
 function BookCatalogue() {
-  const [books, setBooks] = useState<Book[]>([])
-  const [loading, setLoading] = useState(true)
-  const [error, setError] = useState('')
+  const { books, loading, error } = useLibrary()
 
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState('All')
   const [availability, setAvailability] = useState('All')
   const [sortBy, setSortBy] = useState('default')
-
-  // Load books from JSON
-  useEffect(() => {
-    let active = true
-
-    getBooks()
-      .then((data) => {
-        if (active) {
-          setBooks(data)
-        }
-      })
-      .catch(() => {
-        if (active) {
-          setError('Unable to load books. Please try again.')
-        }
-      })
-      .finally(() => {
-        if (active) {
-          setLoading(false)
-        }
-      })
-
-    return () => {
-      active = false
-    }
-  }, [])
 
   // Get unique categories
   const categories = [
@@ -100,10 +71,12 @@ function BookCatalogue() {
     setSortBy('default')
   }
 
+  // Loading state
   if (loading) {
     return <p role="status">Loading books...</p>
   }
 
+  // Error handling
   if (error) {
     return (
       <p className="error-message" role="alert">
@@ -129,6 +102,8 @@ function BookCatalogue() {
         className="catalogue-controls"
         aria-label="Search and filter books"
       >
+
+        {/* Search Box */}
         <div className="search-box">
           <Search size={21} aria-hidden="true" />
 
@@ -185,7 +160,7 @@ function BookCatalogue() {
             <option value="oldest">Oldest First</option>
           </select>
 
-          {/* Clear Filters */}
+          {/* Clear Filters Button */}
           <button
             type="button"
             className="clear-button"
@@ -207,12 +182,14 @@ function BookCatalogue() {
       {/* Book Collection */}
       {filteredBooks.length > 0 ? (
         <div className="catalogue-grid">
+
           {filteredBooks.map((book) => (
             <BookCard
               key={book.id}
               book={book}
             />
           ))}
+
         </div>
       ) : (
         <div className="no-results">
@@ -229,6 +206,7 @@ function BookCatalogue() {
             className="clear-button"
             onClick={clearFilters}
           >
+            <RotateCcw size={17} />
             Clear Filters
           </button>
         </div>
