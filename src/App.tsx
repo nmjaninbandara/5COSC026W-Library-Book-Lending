@@ -1,21 +1,29 @@
 import { HashRouter, Routes, Route } from 'react-router-dom'
-import Sidebar from './components/layout/Sidebar'
+import ProtectedRoute from './components/common/ProtectedRoute'
+import MainLayout from './components/layout/MainLayout'
 import Dashboard from './pages/Dashboard'
 import BookCatalogue from './pages/BookCatalogue'
 import BookDetails from './pages/BookDetails'
 import MyBorrowings from './pages/MyBorrowings'
 import ManageBooks from './pages/ManageBooks'
 import BookFormPage from './pages/BookFormPage'
+import Login from './pages/Login'
 
 function App() {
   return (
     <HashRouter>
-      <div className="app-layout">
+      <Routes>
 
-        <Sidebar />
+        {/* Public Route */}
+        <Route
+          path="/login"
+          element={<Login />}
+        />
 
-        <main className="main-content">
-          <Routes>
+        {/* Protected Routes */}
+        <Route element={<ProtectedRoute />}>
+
+          <Route element={<MainLayout />}>
 
             <Route
               path="/"
@@ -57,10 +65,11 @@ function App() {
               element={<h1>404 - Page Not Found</h1>}
             />
 
-          </Routes>
-        </main>
+          </Route>
 
-      </div>
+        </Route>
+
+      </Routes>
     </HashRouter>
   )
 }

@@ -122,3 +122,13 @@
     padding: 16px;
   }
 }
+/* Logout Button */
+
+.sidebar-footer button {
+  transition: background-color 0.2s;
+}
+
+.sidebar-footer button:hover {
+  background-color: #7f1d1d;
+  color: #ffffff;
+}

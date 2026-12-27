@@ -1,4 +1,4 @@
-import { NavLink } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
 import {
   BookOpen,
   LayoutDashboard,
@@ -7,11 +7,30 @@ import {
   Settings,
   LogOut
 } from 'lucide-react'
+import useAuth from '../../hooks/useAuth'
 import '../../styles/Sidebar.css'
 
 function Sidebar() {
+  const { logout } = useAuth()
+
+  const navigate = useNavigate()
+
+  // Handle logout
+  function handleLogout() {
+    const confirmed = window.confirm(
+      'Are you sure you want to log out?'
+    )
+
+    if (confirmed) {
+      logout()
+      navigate('/login', { replace: true })
+    }
+  }
+
   return (
     <aside className="sidebar">
+
+      {/* Logo */}
       <div className="sidebar-logo">
         <BookOpen size={38} />
         <h1>Libora</h1>
@@ -21,7 +40,9 @@ function Sidebar() {
         Library Lending System
       </p>
 
-      <nav className="sidebar-nav">
+      {/* Navigation */}
+      <nav className="sidebar-nav" aria-label="Main navigation">
+
         <NavLink to="/" end>
           <LayoutDashboard size={21} />
           Dashboard
@@ -41,14 +62,22 @@ function Sidebar() {
           <Settings size={21} />
           Manage Books
         </NavLink>
+
       </nav>
 
+      {/* Logout Button */}
       <div className="sidebar-footer">
-        <button type="button" disabled>
+
+        <button
+          type="button"
+          onClick={handleLogout}
+        >
           <LogOut size={21} />
           Log out
         </button>
+
       </div>
+
     </aside>
   )
 }

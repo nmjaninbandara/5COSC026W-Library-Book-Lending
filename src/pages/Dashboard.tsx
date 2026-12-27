@@ -9,9 +9,22 @@ import StatCard from '../components/common/StatCard'
 import BookCard from '../components/books/BookCard'
 import BorrowingCard from '../components/books/BorrowingCard'
 import useLibrary from '../hooks/useLibrary'
+import useAuth from '../hooks/useAuth'
 import '../styles/Dashboard.css'
 
 function Dashboard() {
+  // Authentication information
+  const { user } = useAuth()
+
+  const firstName = user?.name.split(' ')[0] ?? 'User'
+
+  const initials = user?.name
+    .split(' ')
+    .map((word) => word.charAt(0))
+    .join('')
+    .toUpperCase() ?? 'U'
+
+  // Library information
   const {
     books,
     borrowings,
@@ -50,15 +63,18 @@ function Dashboard() {
         <h2>Dashboard</h2>
 
         <div className="user-profile">
-          <div className="user-avatar">JB</div>
-          <span>Janin Bandara</span>
+          <div className="user-avatar">
+            {initials}
+          </div>
+
+          <span>{user?.name}</span>
         </div>
       </header>
 
       {/* Welcome Section */}
       <section className="welcome-section">
         <div>
-          <h1>Welcome back, Janin!</h1>
+          <h1>Welcome back, {firstName}!</h1>
 
           <p>
             Explore the university library, borrow the books
@@ -99,7 +115,7 @@ function Dashboard() {
         />
       </section>
 
-      {/* My Borrowings */}
+      {/* My Borrowings Section */}
       <section className="dashboard-borrowings">
 
         <div className="section-header">
@@ -147,7 +163,7 @@ function Dashboard() {
 
       </section>
 
-      {/* Discover Books */}
+      {/* Discover Books Section */}
       <section className="discover-section">
 
         <div className="section-header">
