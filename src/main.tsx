@@ -7,11 +7,14 @@ import '@fontsource/inter/700.css'
 import './index.css'
 import App from './App.tsx'
 import LibraryProvider from './store/LibraryProvider'
+import AuthProvider from './store/AuthProvider'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <LibraryProvider>
-      <App />
-    </LibraryProvider>
+    <AuthProvider>
+      <LibraryProvider>
+        <App />
+      </LibraryProvider>
+    </AuthProvider>
   </StrictMode>,
 )
