@@ -76,14 +76,10 @@ function ManageBooks() {
           </p>
         </div>
 
-        <button
-          type="button"
-          className="add-book-button"
-          disabled
-        >
-          <Plus size={20} />
-          Add Book
-        </button>
+        <Link to="/manage/add" className="add-book-button">
+            <Plus size={20} />
+            Add Book
+        </Link>
       </header>
 
       {/* Success Message */}
@@ -199,15 +195,11 @@ function ManageBooks() {
                         <Eye size={18} />
                       </Link>
 
-                      <button
-                        type="button"
-                        className="action-button edit-button"
-                        aria-label={`Edit ${book.title}`}
-                        title="Edit Book"
-                        disabled
-                      >
-                        <Pencil size={18} />
-                      </button>
+                      <Link to={`/manage/edit/${book.id}`} className="action-button edit-button" 
+                            aria-label={`Edit ${book.title}`}
+                            title="Edit Book">
+                            <Pencil size={18} />
+                      </Link>
 
                       <button
                         type="button"

@@ -5,6 +5,7 @@ import BookCatalogue from './pages/BookCatalogue'
 import BookDetails from './pages/BookDetails'
 import MyBorrowings from './pages/MyBorrowings'
 import ManageBooks from './pages/ManageBooks'
+import BookFormPage from './pages/BookFormPage'
 
 function App() {
   return (
@@ -39,6 +40,16 @@ function App() {
             <Route
               path="/manage"
               element={<ManageBooks />}
+            />
+
+            <Route
+              path="/manage/add"
+              element={<BookFormPage />}
+            />
+
+            <Route
+              path="/manage/edit/:id"
+              element={<BookFormPage />}
             />
 
             <Route
