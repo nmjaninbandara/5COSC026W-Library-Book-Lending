@@ -72,3 +72,11 @@ textarea:focus-visible {
   outline: 3px solid var(--primary-color);
   outline-offset: 3px;
 }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 3px;
+}
