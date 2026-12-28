@@ -1,193 +1,82 @@
 import { Link } from 'react-router-dom'
-import {
-  BookOpen,
-  Check,
-  Clock,
-  ArrowRight
-} from 'lucide-react'
-import StatCard from '../components/common/StatCard'
+import { ArrowRight } from 'lucide-react'
 import BookCard from '../components/books/BookCard'
 import BorrowingCard from '../components/books/BorrowingCard'
-import useLibrary from '../hooks/useLibrary'
 import useAuth from '../hooks/useAuth'
+import useLibrary from '../hooks/useLibrary'
 import '../styles/Dashboard.css'
 
-function Dashboard() {
-  // Authentication information
+export default function Dashboard() {
   const { user } = useAuth()
+  const { books, borrowings, loading, error } = useLibrary()
+  const name = user?.name.trim() || 'Reader'
+  const parts = name.split(/\s+/)
+  const initials = parts.slice(0, 2).map(part => part.charAt(0)).join('').toUpperCase()
+  const total = books.length
+  const available = books.filter(book => book.available).length
+  const loans = borrowings.flatMap(borrowing => {
+    const book = books.find(item => item.id === borrowing.bookId)
+    return book ? [{ book, borrowing }] : []
+  })
 
-  const firstName = user?.name.split(' ')[0] ?? 'User'
-
-  const initials = user?.name
-    .split(' ')
-    .map((word) => word.charAt(0))
-    .join('')
-    .toUpperCase() ?? 'U'
-
-  // Library information
-  const {
-    books,
-    borrowings,
-    loading,
-    error
-  } = useLibrary()
-
-  // Calculate library statistics
-  const totalBooks = books.length
-
-  const availableBooks = books.filter(
-    (book) => book.available
-  ).length
-
-  const borrowedBooks = totalBooks - availableBooks
-
-  // Loading state
-  if (loading) {
-    return <p role="status">Loading books...</p>
-  }
-
-  // Error handling
-  if (error) {
-    return (
-      <p className="error-message" role="alert">
-        {error}
-      </p>
-    )
-  }
+  if (loading) return <p role="status">Loading books…</p>
+  if (error) return <p className="error-message" role="alert">{error}</p>
 
   return (
-    <div className="dashboard">
-
-      {/* Dashboard Header */}
-      <header className="dashboard-header">
-        <h2>Dashboard</h2>
-
-        <div className="user-profile">
-          <div className="user-avatar">
-            {initials}
-          </div>
-
-          <span>{user?.name}</span>
+    <div className="libora-home">
+      <header className="home-header">
+        <h1>Home</h1>
+        <div className="home-profile">
+          <span aria-hidden="true">{initials}</span>
+          {name}
         </div>
       </header>
 
-      {/* Welcome Section */}
-      <section className="welcome-section">
-        <div>
-          <h1>Welcome back, {firstName}!</h1>
-
-          <p>
-            Explore the university library, borrow the books
-            you need, and keep track of your borrowings
-            — all in one place.
-          </p>
+      <div className="home-body">
+        <div className="home-welcome">
+          <h2>Welcome back, {parts[0]}!</h2>
+          <p>Explore the university library, borrow the books you need, and keep track of your borrowings — all in one place.</p>
         </div>
 
-        <div className="welcome-icon">
-          <BookOpen size={110} strokeWidth={1.5} />
-        </div>
-      </section>
-
-      {/* Library Statistics */}
-      <section
-        className="stats-grid"
-        aria-label="Library statistics"
-      >
-        <StatCard
-          title="Total books"
-          value={totalBooks}
-          icon={BookOpen}
-          variant="purple"
-        />
-
-        <StatCard
-          title="Available"
-          value={availableBooks}
-          icon={Check}
-          variant="green"
-        />
-
-        <StatCard
-          title="On loan"
-          value={borrowedBooks}
-          icon={Clock}
-          variant="orange"
-        />
-      </section>
-
-      {/* My Borrowings Section */}
-      <section className="dashboard-borrowings">
-
-        <div className="section-header">
-          <h2>My Borrowings</h2>
-
-          <Link to="/borrowings" className="view-all">
-            View all
-            <ArrowRight size={18} />
-          </Link>
-        </div>
-
-        {borrowings.length > 0 ? (
-          <div className="dashboard-borrowing-list">
-
-            {borrowings.slice(0, 2).map((borrowing) => {
-              const book = books.find(
-                (item) => item.id === borrowing.bookId
-              )
-
-              if (!book) {
-                return null
-              }
-
-              return (
-                <BorrowingCard
-                  key={borrowing.bookId}
-                  book={book}
-                  borrowing={borrowing}
-                />
-              )
-            })}
-
+        <section className="home-stats" aria-label="Library statistics" aria-live="polite">
+          <div className="home-total"><strong>{total}</strong>Total books</div>
+          <div className="home-breakdown">
+            <div className="home-labels">
+              <span>{available} Available</span>
+              <span>{total - available} On loan</span>
+            </div>
+            <div className="home-track" aria-hidden="true">
+              {total > 0 && <div style={{ width: (available / total * 100) + '%' }} />}
+            </div>
           </div>
-        ) : (
-          <div className="dashboard-empty">
-            <BookOpen size={30} />
+        </section>
 
-            <p>You have no borrowed books.</p>
-
-            <Link to="/books">
-              Browse Books
-            </Link>
+        <section aria-labelledby="loans-heading">
+          <div className="home-heading">
+            <h2 id="loans-heading">My Borrowings</h2>
+            <Link to="/borrowings" aria-label="View all my borrowings">View all <ArrowRight size={18} /></Link>
           </div>
-        )}
+          <div className="home-loans">
+            {loans.length === 0 && (
+              <p className="home-empty">You have no borrowed books. <Link to="/books">Browse books</Link></p>
+            )}
+            {loans.slice(0, 2).map(({ book, borrowing }) => (
+              <BorrowingCard key={book.id} book={book} borrowing={borrowing} />
+            ))}
+          </div>
+        </section>
 
-      </section>
-
-      {/* Discover Books Section */}
-      <section className="discover-section">
-
-        <div className="section-header">
-          <h2>Discover Books</h2>
-
-          <Link to="/books" className="view-all">
-            View all
-            <ArrowRight size={18} />
-          </Link>
-        </div>
-
-        <div className="discover-grid">
-          {books.slice(0, 4).map((book) => (
-            <BookCard
-              key={book.id}
-              book={book}
-            />
-          ))}
-        </div>
-
-      </section>
-
+        <section aria-labelledby="shelf-heading">
+          <div className="home-heading">
+            <h2 id="shelf-heading">The Bookshelf</h2>
+            <Link to="/books" aria-label="View all books">View all <ArrowRight size={18} /></Link>
+          </div>
+          <div className="home-shelf">
+            {books.slice(0, 4).map(book => <BookCard key={book.id} book={book} />)}
+          </div>
+          {total === 0 && <p className="home-empty">The catalogue is empty.</p>}
+        </section>
+      </div>
     </div>
   )
 }
-
-export default Dashboard

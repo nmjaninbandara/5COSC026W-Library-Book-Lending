@@ -306,3 +306,14 @@
     font-size: 27px;
   }
 }
+.login-logo-image {
+  width: 280px;
+  height: auto;
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .login-logo-image {
+    width: 200px;
+  }
+}
