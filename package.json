@@ -9,7 +9,7 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "test": "vitest",
-    "test:run": "vitest run"
+    "test:run": "vitest run --config vitest.config.ts"
   },
   "dependencies": {
     "@fontsource/inter": "^6.0.0",
