@@ -8,7 +8,7 @@
 
   /* Text colours */
   --text-primary: #0f172a;
-  --text-secondary: #64748b;
+  --text-secondary: #475569;
 
   /* Status colours */
   --success-color: #16a34a;
@@ -79,4 +79,9 @@ select:focus-visible,
 textarea:focus-visible {
   outline: 3px solid var(--primary-color);
   outline-offset: 3px;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #475569;
+  opacity: 1;
 }

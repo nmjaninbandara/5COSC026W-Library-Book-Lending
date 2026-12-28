@@ -152,7 +152,7 @@ function ManageBooks() {
                       />
 
                       <div>
-                        <h3>{book.title}</h3>
+                        <h2>{book.title}</h2>
                         <p>{book.author}</p>
                       </div>
 
