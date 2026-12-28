@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router-dom'
 import Sidebar from './Sidebar'
+import Footer from './Footer'
 
 function MainLayout() {
   return (
@@ -7,9 +8,15 @@ function MainLayout() {
 
       <Sidebar />
 
-      <main className="main-content">
-        <Outlet />
-      </main>
+      <div className="content-wrapper">
+
+        <main className="main-content">
+          <Outlet />
+        </main>
+
+        <Footer />
+
+      </div>
 
     </div>
   )

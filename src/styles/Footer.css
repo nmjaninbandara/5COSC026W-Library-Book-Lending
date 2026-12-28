@@ -1,0 +1,62 @@
+/* Footer Layout */
+
+.content-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin-left: 250px;
+}
+
+.content-wrapper .main-content {
+  flex: 1;
+  min-height: auto;
+  margin-left: 0;
+}
+
+.content-wrapper .libora-home {
+  min-height: auto;
+}
+
+/* Footer Design */
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  background-color: var(--white);
+  border-top: 1px solid var(--border-color);
+  padding: 20px 24px;
+  text-align: center;
+}
+
+.footer p {
+  font-size: 13px;
+  color: #475569;
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+.footer span {
+  color: var(--primary-color);
+  font-weight: 600;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 768px) {
+  .content-wrapper {
+    margin-left: 0;
+    min-height: auto;
+  }
+
+  .footer {
+    padding: 16px 12px;
+    gap: 4px;
+  }
+
+  .footer p {
+    font-size: 12px;
+  }
+}
