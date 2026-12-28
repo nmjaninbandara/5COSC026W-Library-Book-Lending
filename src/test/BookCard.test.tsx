@@ -19,6 +19,8 @@ const sampleBook: Book = {
 
 describe('BookCard Component', () => {
 
+  // Test 1 - Book title and author
+
   it('displays the correct book title and author', () => {
     render(
       <MemoryRouter>
@@ -32,6 +34,53 @@ describe('BookCard Component', () => {
 
     expect(
       screen.getByText('Soji Shimada')
+    ).toBeInTheDocument()
+  })
+
+  // Test 2 - Available status
+
+  it('displays Available when the book is available', () => {
+    render(
+      <MemoryRouter>
+        <BookCard book={sampleBook} />
+      </MemoryRouter>
+    )
+
+    expect(
+      screen.getByText('Available')
+    ).toBeInTheDocument()
+  })
+
+  // Test 3 - On loan status
+
+  it('displays On loan when the book is unavailable', () => {
+    const borrowedBook: Book = {
+      ...sampleBook,
+      available: false
+    }
+
+    render(
+      <MemoryRouter>
+        <BookCard book={borrowedBook} />
+      </MemoryRouter>
+    )
+
+    expect(
+      screen.getByText('On loan')
+    ).toBeInTheDocument()
+  })
+
+  // Test 4 - Book rating
+
+  it('displays the correct book rating', () => {
+    render(
+      <MemoryRouter>
+        <BookCard book={sampleBook} />
+      </MemoryRouter>
+    )
+
+    expect(
+      screen.getByText('3.86')
     ).toBeInTheDocument()
   })
 
