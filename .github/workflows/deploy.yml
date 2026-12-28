@@ -40,7 +40,7 @@ jobs:
         run: npm run test:run
 
       - name: Build application
-        run: npm run build
+        run: npm run build -- --base=/5COSC026W-Library-Book-Lending/
 
       - name: Setup GitHub Pages
         uses: actions/configure-pages@v5
